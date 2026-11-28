@@ -304,7 +304,7 @@ function render(opts={}){
   $('#wintitle').textContent='SIMPHILLY.EXE — '+TITLES[v];
   cityScene();status();wire();
   if(opts.top){window.scrollTo({top:0,behavior:'auto'});$('#screen h1')?.focus({preventScroll:true})}
-  else if(keep){const el=$(keep);if(el&&!el.disabled)el.focus();else $(keep.replace('plus','minus').replace('minus','plus'))?.focus()}
+  else if(keep){const el=$(keep);const alt=keep.includes('plus')?keep.replace('plus','minus'):keep.replace('minus','plus');if(el&&!el.disabled)el.focus();else $(alt)?.focus()}
 }
 function leaderboard(){let l=[];try{l=JSON.parse(localStorage.getItem('sp2k-public-lb')||'[]')}catch(e){}if(!l.length)return'';return `<div class="panel"><h2>Local leaderboard</h2><p class="small muted">Saved only on this device.</p><table><thead><tr><th scope="col">Style</th><th scope="col">Result</th></tr></thead><tbody>${l.slice(0,5).map(x=>`<tr><td>${esc(x.style)}</td><td>${esc(x.grade)} · ${esc(x.avg)}</td></tr>`).join('')}</tbody></table></div>`}
 function saveScore(x){try{let l=JSON.parse(localStorage.getItem('sp2k-public-lb')||'[]');if(l.some(y=>y.code===x.code&&y.style===x.style))return;l.push(x);l.sort((a,b)=>b.avg-a.avg);localStorage.setItem('sp2k-public-lb',JSON.stringify(l.slice(0,5)))}catch(e){}}

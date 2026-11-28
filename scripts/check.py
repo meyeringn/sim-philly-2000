@@ -15,10 +15,13 @@ steps.json is a list of steps, each one of:
   {"click": "css selector"}  {"press": "Tab"}  {"fill": ["selector", "text"]}
   {"wait": 300}  {"shot": "name"}  {"eval": "js expression"}
 
+--mock "substring=file.json" (repeatable) answers any request whose URL contains
+substring with that file, so pages that fetch live data can be tested offline.
+
 Needs: pip install playwright && playwright install chromium (or Google Chrome installed).
 Exit code 0 = pass, 1 = problems found.
 """
-import argparse, json, pathlib, shutil, sys
+import argparse, json, pathlib, re, shutil, sys
 
 from playwright.sync_api import sync_playwright
 
@@ -60,7 +63,7 @@ def chrome_path():
     return None
 
 
-def run(page_url, out, steps, offline):
+def run(page_url, out, steps, offline, mocks=()):
     out.mkdir(parents=True, exist_ok=True)
     problems = []
     with sync_playwright() as p:
@@ -72,8 +75,13 @@ def run(page_url, out, steps, offline):
         for label, vp in (("desktop", {"width": 1280, "height": 900}), ("mobile", {"width": 390, "height": 844})):
             ctx = browser.new_context(viewport=vp, reduced_motion="reduce")
             page = ctx.new_page()
-            if offline:
-                page.route("http*://**", lambda r: r.abort())
+            def handle(route):
+                for sub, body in mocks:
+                    if sub in route.request.url:
+                        return route.fulfill(status=200, body=body, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"})
+                return route.abort() if offline else route.continue_()
+            if offline or mocks:
+                page.route(re.compile(r"^https?://"), handle)
             errs = []
             page.on("console", lambda m: errs.append(f"console.{m.type}: {m.text}") if m.type == "error" and "net::ERR" not in m.text and "Failed to load resource" not in m.text else None)
             page.on("pageerror", lambda e: errs.append(f"pageerror: {e}"))
@@ -108,10 +116,12 @@ def main():
     ap.add_argument("--out", default="shots")
     ap.add_argument("--steps")
     ap.add_argument("--offline", action="store_true", help="block all network requests")
+    ap.add_argument("--mock", action="append", default=[], help="URL_SUBSTRING=path/to/response.json")
     a = ap.parse_args()
     url = pathlib.Path(a.html).resolve().as_uri()
     steps = json.loads(pathlib.Path(a.steps).read_text()) if a.steps else []
-    problems = run(url, pathlib.Path(a.out), steps, a.offline)
+    mocks = [(m.rsplit("=", 1)[0], pathlib.Path(m.rsplit("=", 1)[1]).read_text()) for m in a.mock]
+    problems = run(url, pathlib.Path(a.out), steps, a.offline, mocks)
     for p in problems:
         print("FAIL", p)
     print(f"{len(problems)} problem(s). Screenshots in {a.out}/")

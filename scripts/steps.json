@@ -1,10 +1,167 @@
-[{"click":"[data-act=setup]"},{"shot":"setup"},{"click":"[data-act=begin]"},
- {"click":"[data-plus=parks]"},{"click":"[data-plus=parks]"},{"click":"[data-plus=parks]"},{"click":"[data-plus=transit]"},{"click":"[data-plus=transit]"},
- {"click":"[data-plus=refuge]"},{"click":"[data-plus=refuge]"},{"click":"[data-plus=flood]"},{"click":"[data-plus=flood]"},{"click":"[data-plus=people]"},
- {"eval":"document.querySelector('[data-plus=people]').focus()"},{"press":"Enter"},{"eval":"if(document.activeElement.dataset.plus!=='people' && document.activeElement.dataset.minus!=='people') throw new Error('focus lost after +')"},
- {"shot":"alloc"},{"click":"[data-act=confirm]"},{"shot":"event"},
- {"click":"[data-act=next]"},{"click":"[data-plus=policy]"},{"click":"[data-plus=policy]"},{"click":"[data-plus=flood]"},{"click":"[data-plus=flood]"},{"click":"[data-plus=parks]"},{"click":"[data-plus=parks]"},{"click":"[data-plus=people]"},{"click":"[data-plus=people]"},{"click":"[data-plus=refuge]"},{"click":"[data-plus=refuge]"},{"click":"[data-act=confirm]"},
- {"click":"[data-act=next]"},{"click":"[data-plus=transit]"},{"click":"[data-plus=transit]"},{"click":"[data-plus=people]"},{"click":"[data-plus=people]"},{"click":"[data-plus=refuge]"},{"click":"[data-plus=refuge]"},{"click":"[data-plus=parks]"},{"click":"[data-plus=parks]"},{"click":"[data-act=confirm]"},
- {"click":"[data-act=next]"},{"click":"[data-plus=flood]"},{"click":"[data-plus=flood]"},{"click":"[data-plus=policy]"},{"click":"[data-plus=policy]"},{"click":"[data-plus=people]"},{"click":"[data-plus=people]"},{"click":"[data-act=confirm]"},
- {"click":"[data-act=next]"},{"shot":"report"},
- {"click":"#contrast"},{"shot":"report-hc"}]
+[
+{
+"click": "[data-act=setup]"
+},
+{
+"shot": "setup"
+},
+{
+"click": "[data-act=begin]"
+},
+{
+"click": "[data-plus=parks]"
+},
+{
+"click": "[data-plus=parks]"
+},
+{
+"click": "[data-plus=parks]"
+},
+{
+"click": "[data-plus=transit]"
+},
+{
+"click": "[data-plus=transit]"
+},
+{
+"click": "[data-plus=refuge]"
+},
+{
+"click": "[data-plus=refuge]"
+},
+{
+"click": "[data-plus=flood]"
+},
+{
+"click": "[data-plus=flood]"
+},
+{
+"click": "[data-plus=people]"
+},
+{
+"eval": "document.querySelector('[data-plus=people]').focus()"
+},
+{
+"press": "Enter"
+},
+{
+"eval": "if(document.activeElement.dataset.plus!=='people' && document.activeElement.dataset.minus!=='people') throw new Error('focus lost after +')"
+},
+{
+"press": "Enter"
+},
+{
+"eval": "if(document.activeElement.dataset.minus!=='people') throw new Error('focus not moved to minus when + became disabled')"
+},
+{
+"shot": "alloc"
+},
+{
+"click": "[data-act=confirm]"
+},
+{
+"shot": "event"
+},
+{
+"click": "[data-act=next]"
+},
+{
+"click": "[data-plus=policy]"
+},
+{
+"click": "[data-plus=policy]"
+},
+{
+"click": "[data-plus=flood]"
+},
+{
+"click": "[data-plus=flood]"
+},
+{
+"click": "[data-plus=parks]"
+},
+{
+"click": "[data-plus=parks]"
+},
+{
+"click": "[data-plus=people]"
+},
+{
+"click": "[data-plus=people]"
+},
+{
+"click": "[data-plus=refuge]"
+},
+{
+"click": "[data-plus=refuge]"
+},
+{
+"click": "[data-act=confirm]"
+},
+{
+"click": "[data-act=next]"
+},
+{
+"click": "[data-plus=transit]"
+},
+{
+"click": "[data-plus=transit]"
+},
+{
+"click": "[data-plus=people]"
+},
+{
+"click": "[data-plus=people]"
+},
+{
+"click": "[data-plus=refuge]"
+},
+{
+"click": "[data-plus=refuge]"
+},
+{
+"click": "[data-plus=parks]"
+},
+{
+"click": "[data-plus=parks]"
+},
+{
+"click": "[data-act=confirm]"
+},
+{
+"click": "[data-act=next]"
+},
+{
+"click": "[data-plus=flood]"
+},
+{
+"click": "[data-plus=flood]"
+},
+{
+"click": "[data-plus=policy]"
+},
+{
+"click": "[data-plus=policy]"
+},
+{
+"click": "[data-plus=people]"
+},
+{
+"click": "[data-plus=people]"
+},
+{
+"click": "[data-act=confirm]"
+},
+{
+"click": "[data-act=next]"
+},
+{
+"shot": "report"
+},
+{
+"click": "#contrast"
+},
+{
+"shot": "report-hc"
+}
+]
