@@ -1,14 +1,178 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SimPhilly 2000 | Philadelphia Municipal Budget Game</title>
 <meta name="description" content="A four-year Philadelphia municipal budgeting game about revenues, recurring costs, capital, reserves, services, equity and fiscal tradeoffs.">
-<meta name="theme-color" content="#10182b"><meta property="og:title" content="SimPhilly 2000"><meta property="og:description" content="Four budgets. Limited recurring revenue. Endless good ideas. Can you keep Philadelphia structurally balanced?"><meta property="og:type" content="website">
+<meta name="theme-color" content="#2e5d6b">
+<meta property="og:title" content="SimPhilly 2000">
+<meta property="og:description" content="Four budgets. Limited recurring revenue. Endless good ideas. Can you keep Philadelphia structurally balanced?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meyeringn.github.io/sim-philly-2000/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232e5d6b'/%3E%3Crect x='7' y='1' width='2' height='3' fill='%23f2c230'/%3E%3Crect x='6' y='4' width='4' height='9' fill='%23c9c3b6'/%3E%3Crect x='2' y='9' width='4' height='6' fill='%23a0442f'/%3E%3Crect x='10' y='9' width='4' height='6' fill='%23a0442f'/%3E%3Crect x='7' y='6' width='2' height='2' fill='%23f2c230'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#10182b;--panel:#17233d;--panel2:#1d2b49;--ink:#f7f2e8;--muted:#b5bdcc;--gold:#f3c64f;--green:#54d17a;--red:#ff7a7a;--blue:#66b6ff;--purple:#bd8cff;--line:#31415f;--max:760px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b1120;color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,a{font:inherit}button{cursor:pointer}a{color:#9dd0ff}.app{max-width:var(--max);min-height:100vh;margin:auto;background:var(--bg);box-shadow:0 0 80px #0008}.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#10182bf2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.brand{font-weight:950;letter-spacing:.04em}.brand b{background:var(--gold);color:#111827;padding:2px 7px;border-radius:4px;margin-right:5px}.tools{display:flex;gap:6px}.iconbtn{min-width:42px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}main{padding:24px 18px 48px}.hero{padding:56px 8px 32px;text-align:center}.kicker{color:var(--gold);font-size:.76rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(2.5rem,10vw,5rem);line-height:.9;margin:14px 0 18px;letter-spacing:-.06em}.hero h1 span{color:var(--gold)}.lede{max-width:580px;margin:0 auto 24px;color:var(--muted);font-size:1.08rem}.btn{min-height:48px;border:0;border-radius:12px;padding:12px 18px;background:var(--gold);color:#111827;font-weight:850}.btn.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}.btn:focus-visible,.iconbtn:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.card h2,.card h3{margin-top:0}.muted{color:var(--muted)}.small{font-size:.84rem}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#111c32;color:var(--muted);padding:7px 10px;border-radius:999px;font-size:.82rem}.chip strong{color:var(--ink)}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 20px}.step{height:8px;border-radius:9px;background:#293752}.step.on{background:var(--gold)}.scoregrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.score{background:#111c32;border:1px solid var(--line);border-radius:12px;padding:12px}.scoretop{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;font-weight:750}.meter{height:9px;background:#283651;border-radius:9px;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;background:var(--gold);border-radius:9px}.budget{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#0f1a30;border:1px solid var(--line);margin:14px 0}.budget strong{font-size:1.35rem;color:var(--gold)}.dept{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:15px 0}.dept:first-of-type{border-top:0}.deptname{font-weight:850}.controls{display:flex;align-items:center;gap:9px}.round{width:42px;height:42px;border-radius:50%;border:1px solid #52617c;background:#111c32;color:var(--ink);font-size:1.25rem}.num{min-width:28px;text-align:center;font-size:1.35rem;font-weight:950}.news{border-left:5px solid var(--gold)}.eyebrow{font-size:.72rem;font-weight:900;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}.result.good{border-color:#397e51}.result.bad{border-color:#87484f}.callout{padding:12px;border-radius:10px;background:#101b30;border:1px solid var(--line);margin:12px 0}.controltag{display:inline-block;margin-top:6px;padding:5px 8px;border-radius:7px;background:#263653;color:#d8e1ef;font-size:.78rem}.quote{font-style:italic;color:#d7dce5;border-left:3px solid #667897;padding-left:12px}.grade{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;margin:12px auto;background:var(--gold);color:#111827;font-size:3rem;font-weight:950}.leader{width:100%;border-collapse:collapse}.leader td,.leader th{padding:9px;border-bottom:1px solid var(--line);text-align:left;font-size:.88rem}.leader th:last-child,.leader td:last-child{text-align:right}.links a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}.footer{text-align:center;color:#73809a;font-size:.78rem;padding:24px}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 14px;border-radius:10px;font-weight:750;z-index:50}.hc{--bg:#fff;--panel:#fff;--panel2:#f5f5f5;--ink:#000;--muted:#333;--line:#777;--gold:#9a6500}.hc body,.hc .app{background:#fff}.hc .top{background:#fff}.hc .score,.hc .budget,.hc .chip,.hc .round,.hc .callout{background:#fff}.hc a{color:#003e9c}@media(max-width:520px){main{padding-inline:14px}.hero{padding-top:40px}.scoregrid{grid-template-columns:1fr}.dept{grid-template-columns:1fr}.controls{justify-content:flex-end}.row .btn{flex:1}.top{padding-inline:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}@media print{.top,.no-print{display:none!important}.app{max-width:none;box-shadow:none}.card{break-inside:avoid;color:#000;background:#fff;border:1px solid #aaa}body{background:#fff;color:#000}.muted{color:#333}}
-.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.ledger>div{background:#0f1a30;border:1px solid var(--line);border-radius:10px;padding:10px}.ledger b{display:block;color:var(--gold);font-size:1.15rem}.fiscalnote{border-left:4px solid var(--blue);padding:10px 12px;background:#101b30;margin:8px 0}.tag{display:inline-block;padding:3px 7px;border-radius:999px;background:#263653;font-size:.72rem;margin:2px}.warn{color:#ffd28a}.hc .ledger>div,.hc .fiscalnote{background:#fff}@media(max-width:520px){.ledger{grid-template-columns:1fr}}
-</style></head><body><div class="app" id="app"><header class="top"><div class="brand"><b>SIM</b>PHILLY 2000</div><div class="tools"><button class="iconbtn" id="sound" aria-label="Toggle sound">🔊</button><button class="iconbtn" id="contrast" aria-label="Toggle high contrast">◐</button></div></header><main id="screen"></main><div class="footer">A municipal budget learning game. Scenarios are fictional unless explicitly labeled as fact. Simplified game dollars are not City appropriations.</div></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+/* ── Tokens. Legal text pairings (computed): ink #111 on face #c9c3b6 10.8:1 · ink on paper #e9e4d8 14.9:1 ·
+   muted #3d3a33 on face 6.5:1 · white on title #1b2a6b 13.2:1 · gold #f2c230 on title 7.9:1 ·
+   red #8f1115 on face 5.3:1 · green #1d5c29 on face 4.6:1 · link #0b3a8c on paper 8.3:1 ── */
+:root{
+  --desk:#2e5d6b; --face:#c9c3b6; --paper:#e9e4d8; --hi:#f7f3ea; --lo:#5f5b53; --mid:#8a857a;
+  --ink:#111; --muted:#3d3a33; --title:#1b2a6b; --gold:#f2c230; --red:#8f1115; --green:#1d5c29; --link:#0b3a8c;
+  --pixel:'Silkscreen','Courier New',monospace; --lcd:'VT323','Courier New',monospace;
+  --body:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --max:880px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.55 var(--body);
+  background-color:var(--desk);
+  background-image:repeating-conic-gradient(#ffffff0d 0 25%,transparent 0 50%);background-size:4px 4px}
+a{color:var(--link)} button{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-60px;background:var(--gold);color:var(--ink);padding:8px 12px;font-weight:700;z-index:99}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+
+/* ── Bevels: the whole look is built from these two borders ── */
+.raised{background:var(--face);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:inset -1px -1px var(--mid),inset 1px 1px #fff}
+.sunken{background:var(--paper);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 1px 1px var(--mid)}
+
+/* ── Desktop frame ── */
+.desk{max-width:var(--max);margin:0 auto;padding:16px 12px 40px}
+.menubar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1rem/1 var(--pixel);letter-spacing:.04em}
+.logo svg{width:28px;height:28px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 16px;cursor:pointer;font-weight:700}
+.btn:active,.btn[aria-pressed=true]{border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 1px 1px var(--mid)}
+.btn.primary{background:var(--gold)}
+.btn:disabled{color:#5a564e;cursor:not-allowed}
+.btn.small{min-height:36px;padding:4px 10px;font-size:.9rem}
+
+.window{padding:3px}
+.titlebar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--title);color:#fff;padding:5px 8px;font:700 .82rem/1.2 var(--pixel);letter-spacing:.05em}
+.titlebar .dots{display:flex;gap:4px}
+.titlebar .dots i{width:14px;height:12px;display:block;background:var(--face);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi)}
+.city{margin:3px 0;line-height:0;background:#7ec8e3}
+.city svg{width:100%;height:auto;display:block;image-rendering:pixelated}
+main{padding:20px 18px 24px;background:var(--face)}
+main:focus{outline:none}
+.statusbar{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.statusbar span{flex:1 1 140px;padding:3px 8px;font:1.25rem/1.2 var(--lcd);background:var(--face);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+
+/* ── Content ── */
+h1{font:700 clamp(1.6rem,4.2vw,2.3rem)/1.1 var(--pixel);margin:.2rem 0 .6rem;letter-spacing:.02em}
+.hero h1{font-size:clamp(2.2rem,8vw,3.8rem);text-align:center;margin:.4rem 0 .8rem}
+.hero h1 span{display:block;font-size:.55em;color:var(--title)}
+h2{font:700 1.15rem/1.25 var(--body);margin:0 0 .5rem}
+h3{font:700 1.05rem/1.3 var(--body);margin:.8rem 0 .3rem}
+p{margin:.4rem 0 .8rem}
+.kicker{font:700 .78rem/1.2 var(--pixel);letter-spacing:.08em;color:var(--muted)}
+.lede{max-width:620px;margin:0 auto 18px;text-align:center;font-size:1.08rem}
+.muted{color:var(--muted)} .small{font-size:.92rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.panel{padding:14px 16px;margin:14px 0}
+.panel.sunken{background:var(--paper)}
+.steps{display:flex;gap:4px;margin:8px 0 14px}
+.steps i{flex:1;height:12px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:var(--paper)}
+.steps i.on{background:repeating-linear-gradient(90deg,var(--title) 0 6px,#2f4596 6px 8px)}
+
+.scoregrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.score .top{display:flex;justify-content:space-between;font-weight:700}
+.score .num{font:1.5rem/1 var(--lcd)}
+.meter{height:16px;margin-top:4px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:var(--paper);overflow:hidden}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--title) 0 6px,#2f4596 6px 8px)}
+.meter.trust i{background:repeating-linear-gradient(90deg,var(--green) 0 6px,#2c7a3b 6px 8px)}
+.delta{font:1.1rem/1 var(--lcd)} .delta.up{color:var(--green)} .delta.down{color:var(--red)}
+
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.ledger div{padding:8px 10px}
+.ledger b{display:block;font:2rem/1 var(--lcd)}
+.budget{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;margin:14px 0}
+.budget b{font:2.4rem/1 var(--lcd)}
+
+.dept{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:2px groove var(--hi)}
+.dept:first-child{border-top:0}
+.dept h3{margin:0}
+.controls{display:flex;align-items:center;gap:6px}
+.round{width:44px;height:44px;cursor:pointer;font:700 1.4rem/1 var(--body)}
+.count{min-width:40px;text-align:center;font:2rem/1 var(--lcd)}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:700;color:var(--link);min-height:28px}
+details p{margin:.3rem 0;padding:8px 10px;background:var(--paper);border-left:4px solid var(--title)}
+
+.news{background:var(--paper)}
+.news .head{display:flex;gap:12px;align-items:center}
+.news .badge{font:700 .72rem/1 var(--pixel);background:var(--title);color:#fff;padding:4px 6px}
+.verdict{padding:12px 14px;margin:12px 0;border-left:8px solid}
+.verdict.good{border-color:var(--green);background:#dfe8d6} .verdict.bad{border-color:var(--red);background:#efdcd6}
+.verdict .tag{font:700 .8rem/1 var(--pixel);letter-spacing:.06em}
+.verdict.good .tag{color:var(--green)} .verdict.bad .tag{color:var(--red)}
+.fact{border-left:4px solid var(--title);padding:6px 10px;background:var(--paper)}
+.fact b{font:700 .72rem/1 var(--pixel);letter-spacing:.06em;color:var(--title);display:block;margin-bottom:4px}
+
+.grade{width:120px;height:120px;margin:10px auto;display:grid;place-items:center;font:700 3.6rem/1 var(--pixel);background:var(--gold)}
+.code{font:2.2rem/1 var(--lcd);letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;background:var(--paper)}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--mid)} th:last-child,td:last-child{text-align:right}
+.links a{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--mid);text-decoration:none;font-weight:700}
+.links a:hover{background:var(--hi)}
+.diffs{display:grid;gap:8px}
+.diffs button{text-align:left;padding:12px 14px;cursor:pointer}
+.diffs button b{display:block}
+footer{color:#fff;text-align:center;font-size:.9rem;padding:18px 8px}
+footer a{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:10px 16px;font-weight:700;z-index:50}
+.hidden{display:none!important}
+
+/* Pixel city motion (off when reduced motion is requested) */
+@keyframes drive{from{transform:translateX(-40px)}to{transform:translateX(200px)}}
+@keyframes rain{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.bus{animation:drive 14s steps(60) infinite}
+.rain{animation:rain .6s steps(3) infinite}
+
+/* High contrast */
+.hc{--desk:#000;--face:#fff;--paper:#fff;--hi:#000;--lo:#000;--mid:#000;--muted:#000;--title:#000;--link:#00379e;--gold:#ffd400}
+.hc body{background-image:none}
+.hc .verdict.good,.hc .verdict.bad{background:#fff}
+.hc .meter i,.hc .steps i.on{background:#000}
+
+@media(max-width:600px){
+  .desk{padding:8px 6px 32px} main{padding:16px 12px}
+  .scoregrid{grid-template-columns:1fr}
+  .ledger{gap:4px} .ledger div{padding:6px} .ledger b{font-size:1.5rem} .ledger .small{font-size:.78rem;display:block;line-height:1.2}
+  .menubar{padding:4px 6px} .tools .btn{padding:4px 8px;font-size:.82rem}
+  .dept{grid-template-columns:1fr} .controls{justify-content:flex-start}
+  .row .btn{flex:1 1 100%}
+  .logo span{font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{body{background:#fff}.menubar,.no-print,.city,.statusbar{display:none!important}.raised,.sunken{border:1px solid #999;box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#screen">Skip to the game</a>
+<div class="desk">
+  <header class="menubar raised">
+    <div class="logo"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#2e5d6b"/><rect x="7" y="1" width="2" height="3" fill="#f2c230"/><rect x="6" y="4" width="4" height="9" fill="#e9e4d8"/><rect x="2" y="9" width="4" height="6" fill="#a0442f"/><rect x="10" y="9" width="4" height="6" fill="#a0442f"/><rect x="7" y="6" width="2" height="2" fill="#f2c230"/></svg><span>SimPhilly 2000</span></div>
+    <div class="tools">
+      <button class="btn small raised" id="sound" type="button" aria-pressed="false">Sound</button>
+      <button class="btn small raised" id="contrast" type="button" aria-pressed="false">High contrast</button>
+    </div>
+  </header>
+  <div class="window raised">
+    <div class="titlebar"><span id="wintitle">SIMPHILLY.EXE</span><span class="dots" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="city sunken" id="city" role="img" aria-label="A pixel-art Philadelphia street."></div>
+    <main id="screen" tabindex="-1"></main>
+    <div class="statusbar" id="statusbar" aria-hidden="true"></div>
+  </div>
+  <footer>A municipal budget learning game by <a href="https://github.com/meyeringn">Nico Meyering</a>. Scenarios are fictional unless labeled as fact. Simplified game dollars are not City appropriations. <a href="https://github.com/meyeringn/sim-philly-2000">Source on GitHub</a>.</footer>
+</div>
+<div id="sr" class="sr-only" aria-live="polite"></div>
+<div id="toast" class="toast raised hidden" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
 const DEPTS=[
@@ -29,28 +193,146 @@ const SCENARIOS=[
 {id:'access',icon:'♿',title:'Scenario: Citywide Emergency Accessibility Audit',dept:'refuge',place:'Citywide',text:'A disability coalition audits emergency sites and finds inconsistent physical access, charging options, communication access and wayfinding.',good:'Your refuge network was designed with disabled residents from the start, so fixes are targeted rather than improvised.',bad:'The city discovers that a shelter is not truly useful if people cannot enter it, communicate there or power essential equipment.',damage:{equity:-9,health:-5},fact:'Accessible emergency planning includes more than ramps. Communication, transportation, power and usable facilities all matter.'},
 {id:'housing',icon:'🏘️',title:'Scenario: Climate Investment Raises Displacement Fears',dept:'people',place:'Several neighborhoods',text:'New green infrastructure makes blocks healthier and more desirable. Residents ask whether they will still be able to afford to live there.',good:'Community power funding pairs environmental investment with resident protections and local decision-making.',bad:'The city improves places without doing enough to protect the people already living there.',damage:{equity:-10,health:-3},fact:'Public investment can create benefits while also raising concerns about displacement and who captures neighborhood gains.'}
 ];
-const FACTS=['Pew reported roughly 274,000 Philadelphians with disabilities using 2019–2023 five-year Census data.','SEPTA described itself in September 2026 as serving more than 800,000 daily riders.','SEPTA reported 697,340 average daily unlinked trips in August 2026.','Philadelphia’s poverty rate fell below 20% in Pew’s 2026 State of the City report.'];
+const FACTS=['Pew reported roughly 274,000 Disabled Philadelphians using 2019–2023 five-year Census data.','SEPTA described itself in September 2026 as serving more than 800,000 daily riders.','SEPTA reported 697,340 average daily unlinked trips in August 2026.','Philadelphia’s poverty rate fell below 20% in Pew’s 2026 State of the City report.'];
 const SOURCES=[['Philadelphia FY27 Budget in Brief','https://www.phila.gov/media/20260319085016/budget-in-brief-fy2027-proposed.pdf'],['Philadelphia Capital Program','https://www.phila.gov/programs/capital-program/'],['Controller Budget Primer','https://controller.phila.gov/philadelphia-reports/budget-primer-part-1/'],['Pew: Philadelphia 2026','https://www.pew.org/en/research-and-analysis/reports/2026/04/philadelphia-2026'],['Pew: Philadelphians With Disabilities','https://www.pew.org/en/research-and-analysis/fact-sheets/2025/12/philadelphians-with-disabilities-increasingly-are-finding-employment'],['SEPTA: Accelerate','https://wwww.septa.org/accelerate/'],['SEPTA: August 2026 Ridership','https://wwww.septa.org/news/ridership-august-2026/']];
-const init={equity:35,resilience:32,carbon:28,health:40}; let state={view:'home',year:1,diff:'normal',scores:{...init},alloc:{},history:[],events:[],trust:50,muted:false};
+
+const TOOLS=[['CanopyWatch','Tree canopy and heat equity by neighborhood','https://meyeringn.github.io/canopy-watch/index'],['Transit Carbon Calculator','CO₂ savings from transit across 11 PA agencies','https://meyeringn.github.io/transit-carbon-calculator'],['FloodRisk Philly','FEMA flood risk lookup for renters','https://meyeringn.github.io/floodrisk-philly/'],['ClimateRefuge Philly','Cooling center and climate shelter finder','https://meyeringn.github.io/climate-refuge-philly/'],['PlainSpeak Policy Explainer','Plain-language policy translator','https://meyeringn.github.io/plainspeak-policy-explainer/']];
+const NAMES={equity:'Equity',resilience:'Resilience',carbon:'Carbon',health:'Health'};
+const init={equity:35,resilience:32,carbon:28,health:40};
+let state={view:'home',year:1,diff:'normal',scores:{...init},prev:null,alloc:{},history:[],events:[],trust:50,muted:true,current:null,result:null};
 const $=s=>document.querySelector(s), clamp=n=>Math.max(0,Math.min(100,n));
-function tone(){if(state.muted)return;try{let c=new (AudioContext||webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=620;g.gain.value=.025;o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.08);o.stop(c.currentTime+.08)}catch(e){}}
-function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function budget(){return state.diff==='easy'?14:state.diff==='hard'?10:12} function spent(){return Object.values(state.alloc).reduce((a,b)=>a+b,0)} function recurringBase(){return state.diff==='easy'?72:state.diff==='hard'?60:66} function fixedCosts(){return 54+(state.year-1)*2} function flexibleMillions(){return budget()*25} function reserve(){return Math.max(0,Math.round((budget()-spent())*25))} function ledger(){let rev=recurringBase()+(state.year-1)*2,fix=fixedCosts(),disc=flexibleMillions(),bal=reserve();return `<div class="ledger"><div><span class="small muted">Recurring revenue index</span><b>${rev}</b></div><div><span class="small muted">Fixed-cost pressure</span><b>${fix}</b></div><div><span class="small muted">Flexible package</span><b>$${disc}M</b></div></div><p class="small muted">Teaching model, not the City ledger. Each allocation point represents a simplified $25M policy package. Unspent capacity becomes fiscal cushion.</p>`}
-function header(title,sub=''){return `<div class="kicker">Year ${state.year} of 4</div><h1 style="font-size:2rem;margin:.3rem 0">${title}</h1>${sub?`<p class="muted">${sub}</p>`:''}<div class="steps">${[1,2,3,4].map(x=>`<i class="step ${x<=state.year?'on':''}"></i>`).join('')}</div>`}
-function scores(){let names={equity:'⚖️ Equity',resilience:'🛡️ Resilience',carbon:'🌱 Carbon',health:'❤️ Health'};return `<div class="scoregrid">${Object.keys(names).map(k=>`<div class="score"><div class="scoretop"><span>${names[k]}</span><span>${Math.round(state.scores[k])}</span></div><div class="meter"><i style="width:${state.scores[k]}%"></i></div></div>`).join('')}</div>`}
-function render(opts={}){let s=$('#screen'); if(state.view==='home')s.innerHTML=`<section class="hero"><div class="kicker">Philadelphia municipal budget game</div><h1>SIM<span>PHILLY</span><br>2000</h1><p class="lede">Four fiscal years. Recurring revenue. Fixed costs. Capital constraints. Council politics. Build a budget that delivers services without quietly handing the next mayor a structural deficit.</p><div class="row"><button class="btn" data-act="setup">Start a new term</button><button class="btn secondary" data-act="how">How to play</button></div><div class="card" style="text-align:left;margin-top:34px"><strong>Built for budget literacy, not fiscal forecasting.</strong><p class="muted small">You play the mayor and budget director at once. The model simplifies real dollars, but teaches real distinctions: recurring vs. one-time resources, operating vs. capital, reserves, implementation capacity, outside authorities and Council power.</p></div>${leaderboard()}`;
-else if(state.view==='how')s.innerHTML=`<section>${header('How to play','A run takes about 5–8 minutes.')}<div class="card"><h2>1. Read the fiscal picture</h2><p>Start with recurring revenue, fixed-cost pressure and a limited flexible policy package. The numbers are intentionally scaled teaching values, not literal City appropriations.</p><h2>2. Build an operating strategy</h2><p>Allocate across six portfolios. Every new recurring commitment has an opportunity cost, and leaving capacity unspent creates a cushion for shocks.</p><h2>3. Face budget reality</h2><p>Revenue misses, emergencies, grants, implementation bottlenecks and political demands test whether your budget was resilient or merely balanced on adoption day.</p><h2>4. Know the fund</h2><p>The game flags operating, capital and outside-authority issues so a good idea does not magically become an eligible use of every dollar.</p><h2>5. Defend the budget</h2><p>Your final fiscal report scores outcomes, preparedness, accessibility, fiscal cushion and the pattern of choices you made across four years.</p></div><button class="btn" data-act="setup">Choose difficulty</button></section>`;
-else if(state.view==='setup')s.innerHTML=`<section>${header('Choose your fiscal environment','Difficulty changes how much discretionary capacity survives after baseline obligations.')}<div class="card">${[['easy','Strong revenues','14 allocation units/year'],['normal','Baseline forecast','12 allocation units/year'],['hard','Fiscal squeeze','10 allocation units/year']].map(d=>`<button class="btn ${state.diff===d[0]?'':'secondary'}" style="width:100%;margin:5px 0" data-diff="${d[0]}">${d[1]} · ${d[2]}</button>`).join('')}</div><div class="card"><strong>Starting conditions</strong><p class="muted small">These are game values, not a government rating. They create room for improvement and tradeoffs.</p>${scores()}</div><button class="btn" data-act="begin">Begin Year 1</button></section>`;
-else if(state.view==='alloc')s.innerHTML=`<section>${header('Build the operating plan','Treat every allocation as recurring unless the scenario explicitly says otherwise. Two units in a portfolio creates basic shock readiness.')} ${ledger()}${scores()}<div class="budget"><span>Flexible units remaining</span><strong>${budget()-spent()}</strong></div><div class="card">${DEPTS.map(d=>`<div class="dept"><div><div class="deptname">${d.icon} ${d.name}</div><div class="muted small">${d.desc}</div><div class="controltag">Who controls this? Tap info</div><button class="iconbtn" style="min-height:32px;margin-top:7px" data-info="${d.id}">i</button></div><div class="controls"><button class="round" aria-label="Remove from ${d.name}" data-minus="${d.id}">−</button><span class="num">${state.alloc[d.id]||0}</span><button class="round" aria-label="Add to ${d.name}" data-plus="${d.id}">+</button></div></div>`).join('')}</div><div class="card"><strong>Budget Office briefing note</strong><p class="muted small">${FACTS[(state.year-1)%FACTS.length]}</p></div><div class="fiscalnote"><strong>Year-end cushion if adopted now: $${reserve()}M</strong><div class="small muted">Holding capacity back can soften a revenue miss, but it also means saying no to a service or investment today.</div></div><button class="btn" style="width:100%" data-act="confirm" ${spent()===0?'disabled':''}>Send FY${state.year} budget to Council</button></section>`;
-else if(state.view==='event'){let e=state.current,r=state.result,d=DEPTS.find(x=>x.id===e.dept);s.innerHTML=`<section>${header('Adopted budget meets reality')}<div class="card news"><div class="eyebrow">Fictional scenario · ${e.place}</div><div style="font-size:3rem">${e.icon}</div><h2>${e.title}</h2><p>${e.text}</p><div class="callout"><strong>Who actually controls this?</strong><div class="muted small">${d.control}</div></div></div><div class="card result ${r.ok?'good':'bad'}"><div class="eyebrow">${r.ok?'Prepared':'Underprepared'}</div><h2>${r.ok?'Your investment pays off':'The gap shows up'}</h2><p>${r.ok?e.good:e.bad}</p><p class="quote">${e.fact}</p></div>${scores()}<div class="card"><strong>Resident confidence</strong><div class="meter"><i style="width:${state.trust}%;background:var(--purple)"></i></div><p class="small muted">${Math.round(state.trust)}/100. Trust is a game mechanic representing whether residents see your administration as prepared and responsive.</p></div><button class="btn" style="width:100%" data-act="next">${state.year===4?'See final report':'Continue to Year '+(state.year+1)}</button></section>`}
-else if(state.view==='over'){let avg=Math.round(Object.values(state.scores).reduce((a,b)=>a+b)/4),grade=avg>=80?'A':avg>=68?'B':avg>=55?'C':avg>=42?'D':'F',tot={};DEPTS.forEach(d=>tot[d.id]=state.history.reduce((a,h)=>a+(h.alloc[d.id]||0),0));let top=DEPTS.sort? [...DEPTS].sort((a,b)=>tot[b.id]-tot[a.id])[0]:DEPTS[0],access=state.history.reduce((sum,h)=>sum+DEPTS.reduce((x,d)=>x+(h.alloc[d.id]||0)*d.access,0),0),accessLabel=access>=70?'Disability-forward planning':access>=42?'Accessibility is present, but uneven':'Accessibility was underfunded';let style=top.id==='people'?'Neighborhood Power Builder':top.id==='transit'?'Mobility Mayor':top.id==='policy'?'Systems Translator':top.id==='parks'?'Green Infrastructure Mayor':top.id==='refuge'?'Resilience Protector':'Infrastructure Builder';let code=`${grade}-${Math.round(state.scores.equity)}-${Math.round(state.scores.resilience)}-${Math.round(state.scores.carbon)}-${Math.round(state.scores.health)}`;saveScore({grade,avg,style,code});s.innerHTML=`<section><div class="kicker" style="text-align:center">Four-year fiscal & governance report</div><div class="grade">${grade}</div><h1 style="text-align:center;margin:.3rem 0">${style}</h1><p class="muted" style="text-align:center">Overall ${avg}/100 · ${state.diff} mode · ${state.history.filter(h=>h.ok).length}/4 scenarios prepared for</p><div class="card">${scores()}<h3 style="margin-top:18px">♿ ${accessLabel}</h3><p class="muted small">This game rewards planning that treats physical access, communication, transportation and emergency power as core infrastructure rather than add-ons.</p></div><div class="card"><h2>Your budget-room comparison code</h2><div style="font-size:1.5rem;font-weight:950;color:var(--gold)">${code}</div><p class="muted small">Share this with other players. The four numbers are Equity, Resilience, Carbon and Health.</p><div class="row no-print"><button class="btn" data-copy="${code}">Copy results</button><button class="btn secondary" onclick="window.print()">Print report</button></div></div>${leaderboard()}<div class="card links"><h2>Check the real-world sources</h2>${SOURCES.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('')}<p class="muted small">The scenarios are fictional teaching devices. Real-world facts are separated from them and linked here so players can verify the context.</p></div><button class="btn" style="width:100%" data-act="restart">Play another term</button></section>`}
-wire(); if(opts.top) window.scrollTo({top:0,behavior:'instant'})}
-function leaderboard(){let l=JSON.parse(localStorage.getItem('sp2k-public-lb')||'[]');if(!l.length)return'';return `<div class="card"><h2>Local leaderboard</h2><p class="muted small">Saved only on this device.</p><table class="leader"><tr><th>Style</th><th>Result</th></tr>${l.slice(0,5).map(x=>`<tr><td>${x.style}</td><td>${x.grade} · ${x.avg}</td></tr>`).join('')}</table></div>`}
-function saveScore(x){let l=JSON.parse(localStorage.getItem('sp2k-public-lb')||'[]');if(l.some(y=>y.code===x.code&&y.style===x.style))return;l.push(x);l.sort((a,b)=>b.avg-a.avg);localStorage.setItem('sp2k-public-lb',JSON.stringify(l.slice(0,5)))}
-function start(){state.year=1;state.scores={...init};state.alloc={};state.history=[];state.events=shuffle(SCENARIOS).slice(0,4);state.trust=50;state.view='alloc';render({top:true})}
-function confirm(){let e=state.events[state.year-1],d=DEPTS.find(x=>x.id===e.dept),ok=(state.alloc[e.dept]||0)>=2;for(let dep of DEPTS){let p=state.alloc[dep.id]||0;for(let k in dep.imp)state.scores[k]=clamp(state.scores[k]+p*dep.imp[k]*.55)}if(ok){if(e.bonus)for(let k in e.bonus)state.scores[k]=clamp(state.scores[k]+e.bonus[k]);if(e.damage)for(let k in e.damage)state.scores[k]=clamp(state.scores[k]+e.damage[k]*.25);state.trust=clamp(state.trust+7)}else{if(e.damage)for(let k in e.damage)state.scores[k]=clamp(state.scores[k]+e.damage[k]);if(e.bonus)for(let k in e.bonus)state.scores[k]=clamp(state.scores[k]+e.bonus[k]*.25);state.trust=clamp(state.trust-8)}state.current=e;state.result={ok};state.history.push({year:state.year,alloc:{...state.alloc},event:e.id,ok});state.view='event';tone();render({top:true})}
-function toast(x){let t=$('#toast');t.textContent=x;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),1500)}
-function wire(){document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{tone();let a=b.dataset.act;if(a==='setup'){state.view='setup';render({top:true})}if(a==='how'){state.view='how';render({top:true})}if(a==='begin')start();if(a==='confirm')confirm();if(a==='next'){if(state.year===4){state.view='over'}else{state.year++;state.alloc={};state.view='alloc'}render({top:true})}if(a==='restart'){state.view='setup';render({top:true})}});document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{state.diff=b.dataset.diff;render()});document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{if(spent()<budget()){let k=b.dataset.plus;state.alloc[k]=(state.alloc[k]||0)+1;render()}});document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{let k=b.dataset.minus;if((state.alloc[k]||0)>0)state.alloc[k]--;render()});document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{let d=DEPTS.find(x=>x.id===b.dataset.info);alert(d.name+'\n\n'+d.control)});document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{let avg=Math.round(Object.values(state.scores).reduce((a,c)=>a+c)/4);let text=`I played SimPhilly 2000. Result: ${b.dataset.copy}, overall ${avg}/100. Can you build a more resilient Philadelphia?`;navigator.clipboard?.writeText(text).then(()=>toast('Results copied'))})}
-$('#sound').onclick=()=>{state.muted=!state.muted;$('#sound').textContent=state.muted?'🔇':'🔊';toast(state.muted?'Sound off':'Sound on')};$('#contrast').onclick=()=>{document.documentElement.classList.toggle('hc');toast('Contrast changed')};render();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ── Sound: off by default, a single short square-wave blip ── */
+let actx;
+function tone(f=620){if(state.muted)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.connect(g);g.connect(actx.destination);o.frequency.value=f;g.gain.value=.02;o.start();g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.09);o.stop(actx.currentTime+.09)}catch(e){}}
+function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ── Fiscal model (unchanged from the original game) ── */
+function budget(){return state.diff==='easy'?14:state.diff==='hard'?10:12}
+function spent(){return Object.values(state.alloc).reduce((a,b)=>a+b,0)}
+function recurringBase(){return state.diff==='easy'?72:state.diff==='hard'?60:66}
+function fixedCosts(){return 54+(state.year-1)*2}
+function flexibleMillions(){return budget()*25}
+function reserve(){return Math.max(0,Math.round((budget()-spent())*25))}
+function totals(includeCurrent){const t={};DEPTS.forEach(d=>t[d.id]=state.history.reduce((a,h)=>a+(h.alloc[d.id]||0),0)+(includeCurrent?(state.alloc[d.id]||0):0));return t}
+
+/* ═══ PIXEL CITY ═══════════════════════════════════════════════
+   192×72 "pixels". Everything is a rect, so it stays crisp at any size.
+   What you fund changes what you see; the alt text says the same thing in words. */
+function R(x,y,w,h,c,extra=''){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${extra}/>`}
+function cityScene(){
+  const s=state.scores,t=totals(state.view==='alloc'),ev=(state.view==='event'&&state.current)?state.current:null,ok=state.result?.ok;
+  const words=[];let g='';
+  const heat=ev?.id==='heat',storm=ev?.id==='storm',smoke=ev?.id==='smoke';
+  const sky=heat?'#f3c37a':storm?'#6f7d8c':smoke?'#b8a589':s.health>=60?'#86cde6':s.health>=45?'#a8cbd6':'#c4c0a8';
+  g+=R(0,0,192,72,sky);
+  words.push(heat?'a heat wave bakes the city':storm?'storm clouds sit over the city':smoke?'wildfire smoke hangs in the air':s.health>=60?'clear skies':s.health>=45?'hazy skies':'smoggy skies');
+  // sun
+  const sun=heat?'#fff1a8':'#fbe38a',sx=heat?150:166,sr=heat?7:4;
+  if(!storm){for(let dy=-sr;dy<=sr;dy++){const w=Math.round(Math.sqrt(sr*sr-dy*dy));g+=R(sx-w,12+dy,w*2,1,sun)}}
+  if(heat){for(let i=0;i<6;i++)g+=R(20+i*28,30,10,1,'#ffffff55')}
+  // clouds
+  if(storm){for(let i=0;i<5;i++){g+=R(8+i*38,6,26,6,'#4d5866');g+=R(12+i*38,3,16,4,'#4d5866')}}
+  // skyline (City Hall at center, stepped spire tower, slab tower)
+  const sk='#4b5a6e';
+  g+=R(20,22,10,22,sk)+R(32,16,12,28,sk)+R(36,10,4,6,sk)+R(37,6,2,4,sk);
+  g+=R(54,26,14,18,sk)+R(122,14,14,30,sk)+R(124,10,10,4,sk)+R(127,6,4,4,sk)+R(140,20,12,24,sk)+R(158,28,12,16,sk);
+  g+=R(84,30,24,14,'#596a80')+R(90,16,12,14,'#596a80')+R(92,10,8,6,'#596a80')+R(94,6,4,4,'#596a80')+R(95,3,2,3,'#3b4657')+R(95,12,2,2,'#f2c230');
+  // solar on far roofs when carbon is strong
+  if(s.carbon>=50){g+=R(54,24,14,2,'#1e3a8a')+R(140,18,12,2,'#1e3a8a');words.push('solar panels on downtown roofs')}
+  // river
+  const water=storm?(ok?58:52):64,wc='#3a6ea5';
+  // rowhomes
+  const bricks=['#a0442f','#8c3b2a','#b5543a','#9a4a35'];
+  for(let i=0;i<16;i++){const x=i*12,c=bricks[i%4];
+    g+=R(x,40,12,18,c)+R(x,38,12,2,'#3d2b25');
+    const lit=(i*7+state.year)%3!==0;
+    g+=R(x+2,42,3,4,lit?'#f6e7a8':'#3a3a40')+R(x+7,42,3,4,lit?'#f6e7a8':'#3a3a40')+R(x+7,49,3,4,'#3a3a40')+R(x+2,49,3,7,'#4a2a1e');
+    g+=R(x+1,56,5,2,'#ecebe6'); // marble steps
+  }
+  // refuge: a cooling / clean-air center with a blue access sign
+  if((t.refuge||0)>=2){g+=R(72,40,24,18,'#d8d2c2')+R(72,38,24,2,'#6b6458')+R(80,50,8,8,'#3a6ea5')+R(76,42,16,5,'#1b4f9c')+R(83,43,2,1,'#fff')+R(82,44,4,2,'#fff');words.push('an open, accessible cooling center')}
+  // street + sidewalk
+  g+=R(0,58,192,2,'#b9b4a6')+R(0,60,192,6,'#46464a');
+  for(let i=0;i<12;i++)g+=R(4+i*16,63,8,1,'#e6d36a');
+  // trees from Parks funding
+  const trees=Math.min(14,1+Math.floor((t.parks||0)*1.2)+(s.health>=60?2:0));
+  for(let i=0;i<trees;i++){const x=6+i*13;g+=R(x+2,52,2,6,'#5a3a22')+R(x,46,6,6,'#2f7d3a')+R(x+1,44,4,2,'#3f9a4a')}
+  words.push(trees===1?'one street tree':`${trees} street trees`);
+  // flood water
+  if(water<64){g+=R(0,water,192,72-water,wc+'dd');words.push(ok?'floodwater held mostly to the curb':'floodwater covering the street')}
+  else g+=R(0,66,192,6,wc);
+  // smoke haze
+  if(smoke){g+=R(0,0,192,72,ok?'#c9b28a55':'#a8916a99')}
+  // bus from Transit funding
+  if((t.transit||0)>=2&&!(ev?.id==='service'&&!ok)){g+=`<g class="bus">${R(0,52,26,8,'#f4f1ea')+R(0,55,26,2,'#1b4f9c')+R(3,53,4,2,'#9cc7e8')+R(9,53,4,2,'#9cc7e8')+R(15,53,4,2,'#9cc7e8')+R(4,60,4,2,'#222')+R(18,60,4,2,'#222')}</g>`;words.push('a bus running on the street')}
+  else if(ev?.id==='service'){g+=R(150,46,2,12,'#555')+R(146,42,10,6,'#8f1115')+R(149,44,4,2,'#fff');words.push('a bus stop with service cut')}
+  // people, from equity / neighborhood funding
+  const folks=Math.min(8,1+Math.floor((t.people||0)/1.5)+(s.equity>=55?2:0));
+  for(let i=0;i<folks;i++){const x=110+i*9,sh=['#6b3e26','#c68863','#8d5524','#e0ac69'][i%4];g+=R(x,52,2,2,sh)+R(x-1,54,4,3,['#1b4f9c','#8f1115','#1d5c29','#f2c230'][i%4])+R(x,57,1,1,'#222')+R(x+1,57,1,1,'#222')}
+  words.push(folks===1?'one neighbor out':'neighbors out on the block');
+  // scenario props
+  if(ev?.id==='housing'&&!ok){g+=R(60,44,10,6,'#fff')+R(61,45,8,1,'#8f1115')+R(61,47,6,1,'#8f1115')+R(64,50,2,8,'#555');words.push('a rent-increase sign')}
+  if(ev?.id==='grant'&&ok){g+=R(70,28,52,8,'#f2c230')+R(72,30,48,4,'#1b2a6b');words.push('a grant-awarded banner')}
+  if(ev?.id==='jobs'){g+=R(170,32,20,12,'#7b8794')+R(174,26,4,6,'#7b8794')+R(170,30,20,2,'#1e3a8a');words.push('a new clean-energy plant')}
+  let rain='';if(storm){for(let i=0;i<40;i++){rain+=R((i*37)%192,(i*13)%40+6,1,3,'#cfe3f5')}g+=`<g class="rain">${rain}</g>`}
+  $('#city').innerHTML=`<svg viewBox="0 0 192 72" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${g}</svg>`;
+  $('#city').setAttribute('aria-label','Your Philadelphia right now: '+words.join(', ')+'.');
+}
+
+/* ── Fragments ── */
+function header(title,sub=''){return `<div class="kicker">Year ${state.year} of 4</div><h1 tabindex="-1">${title}</h1>${sub?`<p class="muted">${sub}</p>`:''}<div class="steps" aria-hidden="true">${[1,2,3,4].map(x=>`<i class="${x<=state.year?'on':''}"></i>`).join('')}</div>`}
+function scores(showDelta){return `<div class="scoregrid">${Object.keys(NAMES).map(k=>{const v=Math.round(state.scores[k]),d=showDelta&&state.prev?v-Math.round(state.prev[k]):0;return `<div class="score sunken panel" style="margin:0"><div class="top"><span>${NAMES[k]}</span><span><span class="num">${v}</span><span class="sr-only"> out of 100</span>${d?` <span class="delta ${d>0?'up':'down'}">${d>0?'▲ +':'▼ '}${d}</span>`:''}</span></div><div class="meter" aria-hidden="true"><i style="width:${v}%"></i></div></div>`}).join('')}</div>`}
+function ledger(){const rev=recurringBase()+(state.year-1)*2;return `<div class="ledger"><div class="sunken"><span class="small">Recurring revenue index</span><b>${rev}</b></div><div class="sunken"><span class="small">Fixed-cost pressure</span><b>${fixedCosts()}</b></div><div class="sunken"><span class="small">Flexible package</span><b>$${flexibleMillions()}M</b></div></div><p class="small muted">Teaching model, not the City ledger. Each unit is a simplified $25M policy package. Unspent units become a fiscal cushion.</p>`}
+function status(){const sb=$('#statusbar');if(['alloc','event'].includes(state.view)){sb.innerHTML=`<span>FY${state.year} of 4</span><span>UNITS ${budget()-spent()}/${budget()}</span><span>CUSHION $${reserve()}M</span><span>TRUST ${Math.round(state.trust)}</span>`;sb.classList.remove('hidden')}else sb.classList.add('hidden')}
+function say(x){const s=$('#sr');s.textContent='';setTimeout(()=>s.textContent=x,40)}
+
+const TITLES={home:'WELCOME',how:'HOW TO PLAY',setup:'NEW TERM',alloc:'BUDGET OFFICE',event:'NEWS DESK',over:'FINAL REPORT'};
+
+function render(opts={}){
+  // Remember which control had focus so +/− presses don't throw keyboard users back to the top.
+  const a=document.activeElement,keep=a&&['plus','minus','diff','act'].map(k=>a.dataset&&a.dataset[k]!==undefined?`[data-${k}="${a.dataset[k]}"]`:null).find(Boolean);
+  const s=$('#screen');const v=state.view;
+  if(v==='home')s.innerHTML=`<section class="hero"><div class="kicker" style="text-align:center">Philadelphia municipal budget game</div><h1 tabindex="-1">SimPhilly<span>2000</span></h1><p class="lede">Four fiscal years. Recurring revenue. Fixed costs. Capital constraints. Council politics. Build a budget that delivers services without quietly handing the next mayor a structural deficit. Watch the block above change as you go.</p><div class="row"><button class="btn primary raised" type="button" data-act="setup">Start a new term</button><button class="btn raised" type="button" data-act="how">How to play</button></div><div class="panel sunken"><h2>Built for budget literacy, not fiscal forecasting</h2><p class="small">You play the mayor and budget director at once. The model simplifies real dollars but teaches real distinctions: recurring vs. one-time resources, operating vs. capital, reserves, implementation capacity, outside authorities and Council power.</p></div>${leaderboard()}</section>`;
+  else if(v==='how')s.innerHTML=`<section>${header('How to play','A run takes about 5–8 minutes.')}<div class="panel sunken"><h2>1. Read the fiscal picture</h2><p>Start with recurring revenue, fixed-cost pressure and a limited flexible policy package. The numbers are scaled teaching values, not City appropriations.</p><h2>2. Build an operating plan</h2><p>Spend units across six portfolios. Every new recurring commitment has an opportunity cost. Unspent units become a cushion for shocks.</p><h2>3. Face budget reality</h2><p>One scenario hits each year. Two or more units in the matching portfolio means you were ready.</p><h2>4. Know who controls what</h2><p>Each portfolio says who really holds the power, so a good idea doesn't magically become an eligible use of every dollar.</p><h2>5. Defend the budget</h2><p>Your final report scores outcomes, preparedness, accessibility and the pattern of your choices.</p></div><button class="btn primary raised" type="button" data-act="setup">Choose difficulty</button></section>`;
+  else if(v==='setup')s.innerHTML=`<section>${header('Choose your fiscal environment','Difficulty changes how much flexible capacity survives after baseline obligations.')}<div class="diffs" role="group" aria-label="Difficulty">${[['easy','Strong revenues','14 units a year'],['normal','Baseline forecast','12 units a year'],['hard','Fiscal squeeze','10 units a year']].map(d=>`<button class="raised" type="button" data-diff="${d[0]}" aria-pressed="${state.diff===d[0]}"${state.diff===d[0]?' style="background:var(--gold)"':''}><b>${d[1]}</b>${d[2]}</button>`).join('')}</div><div class="panel"><h2>Starting conditions</h2><p class="small muted">Game values, not a government rating.</p>${scores()}</div><button class="btn primary raised" type="button" data-act="begin">Begin Year 1</button></section>`;
+  else if(v==='alloc')s.innerHTML=`<section>${header('Build the operating plan','Treat every unit as recurring. Two units in a portfolio creates basic shock readiness.')}${ledger()}${scores()}<div class="budget sunken"><span><b aria-hidden="true">${budget()-spent()}</b> <span>flexible units left</span><span class="sr-only">: ${budget()-spent()} of ${budget()}</span></span><span class="small">Cushion if adopted now: <strong>$${reserve()}M</strong></span></div><div class="panel raised"><h2>Six portfolios</h2>${DEPTS.map(d=>`<div class="dept"><div><h3>${d.name}</h3><div class="small">${d.desc}</div><details><summary>Who controls this?</summary><p class="small">${d.control}</p></details></div><div class="controls"><button class="round raised" type="button" aria-label="Remove a unit from ${d.name}" data-minus="${d.id}" ${(state.alloc[d.id]||0)?'':'disabled'}>−</button><span class="count" aria-label="${d.name}: ${state.alloc[d.id]||0} units">${state.alloc[d.id]||0}</span><button class="round raised" type="button" aria-label="Add a unit to ${d.name}" data-plus="${d.id}" ${spent()<budget()?'':'disabled'}>+</button></div></div>`).join('')}</div><div class="panel sunken"><h2>Budget Office briefing</h2><p class="small"><b>Fact:</b> ${FACTS[(state.year-1)%FACTS.length]}</p></div><button class="btn primary raised" style="width:100%" type="button" data-act="confirm" ${spent()===0?'disabled':''}>Send the FY${state.year} budget to Council</button></section>`;
+  else if(v==='event'){const e=state.current,r=state.result,d=DEPTS.find(x=>x.id===e.dept);s.innerHTML=`<section>${header('Adopted budget meets reality')}<div class="panel sunken news"><div class="head"><span class="badge">FICTIONAL SCENARIO</span><span class="small">${e.place}</span></div><h2 style="margin-top:10px">${e.title.replace('Scenario: ','')}</h2><p>${e.text}</p><details open><summary>Who actually controls this?</summary><p class="small">${d.control}</p></details></div><div class="verdict ${r.ok?'good':'bad'}"><div class="tag">${r.ok?'✓ PREPARED':'✗ UNDERPREPARED'}</div><h2 style="margin:6px 0">${r.ok?'Your investment pays off':'The gap shows up'}</h2><p style="margin:0">${r.ok?e.good:e.bad}</p></div><div class="fact"><b>REAL-WORLD CONTEXT</b>${e.fact}</div><h2 style="margin-top:16px">Scores after this year</h2>${scores(true)}<div class="panel sunken"><div class="top" style="display:flex;justify-content:space-between;font-weight:700"><span>Resident confidence</span><span class="num" style="font:1.5rem/1 var(--lcd)">${Math.round(state.trust)}</span></div><div class="meter trust" aria-hidden="true"><i style="width:${state.trust}%"></i></div><p class="small muted">A game mechanic for whether residents see your administration as prepared and responsive.</p></div><button class="btn primary raised" style="width:100%" type="button" data-act="next">${state.year===4?'See the final report':'Continue to Year '+(state.year+1)}</button></section>`}
+  else if(v==='over'){const avg=Math.round(Object.values(state.scores).reduce((a,b)=>a+b)/4),grade=avg>=80?'A':avg>=68?'B':avg>=55?'C':avg>=42?'D':'F',tot=totals(false);const top=[...DEPTS].sort((a,b)=>tot[b.id]-tot[a.id])[0];const access=state.history.reduce((sum,h)=>sum+DEPTS.reduce((x,d)=>x+(h.alloc[d.id]||0)*d.access,0),0);const accessLabel=access>=70?'Disability-forward planning':access>=42?'Accessibility is present, but uneven':'Accessibility was underfunded';const style={people:'Neighborhood Power Builder',transit:'Mobility Mayor',policy:'Systems Translator',parks:'Green Infrastructure Mayor',refuge:'Resilience Protector'}[top.id]||'Infrastructure Builder';const code=`${grade}-${Math.round(state.scores.equity)}-${Math.round(state.scores.resilience)}-${Math.round(state.scores.carbon)}-${Math.round(state.scores.health)}`;saveScore({grade,avg,style,code});
+    s.innerHTML=`<section><div class="kicker" style="text-align:center">Four-year fiscal and governance report</div><div class="grade raised" aria-hidden="true">${grade}</div><h1 tabindex="-1" style="text-align:center"><span class="sr-only">Grade ${grade}: </span>${style}</h1><p class="muted" style="text-align:center">Overall ${avg}/100 · ${state.diff} mode · prepared for ${state.history.filter(h=>h.ok).length} of 4 scenarios</p><div class="panel">${scores()}<h2 style="margin-top:16px">${accessLabel}</h2><p class="small">This game rewards planning that treats physical access, communication, transportation and emergency power as core infrastructure, not add-ons.</p></div><div class="panel sunken"><h2>Your comparison code</h2><div class="code">${code}</div><p class="small muted">The four numbers are Equity, Resilience, Carbon and Health.</p><div class="row no-print" style="justify-content:flex-start"><button class="btn primary raised" type="button" data-copy="${code}">Copy results</button><button class="btn raised" type="button" data-act="print">Print report</button></div></div>${leaderboard()}<div class="panel sunken links"><h2>Check the real-world sources</h2>${SOURCES.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join('')}<p class="small muted">Scenarios are fictional teaching devices. Real-world facts are kept separate and linked here so you can check them.</p></div><div class="panel sunken links"><h2>Try the real civic tools</h2><p class="small muted">Open-source Philadelphia tools by the same builder.</p>${TOOLS.map(x=>`<a href="${x[2]}" target="_blank" rel="noopener"><span>${x[0]} <span class="small muted" style="font-weight:400">· ${x[1]}</span></span><span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join('')}</div><button class="btn primary raised" style="width:100%" type="button" data-act="restart">Play another term</button></section>`}
+  $('#wintitle').textContent='SIMPHILLY.EXE — '+TITLES[v];
+  cityScene();status();wire();
+  if(opts.top){window.scrollTo({top:0,behavior:'auto'});$('#screen h1')?.focus({preventScroll:true})}
+  else if(keep){const el=$(keep);if(el&&!el.disabled)el.focus();else $(keep.replace('plus','minus').replace('minus','plus'))?.focus()}
+}
+function leaderboard(){let l=[];try{l=JSON.parse(localStorage.getItem('sp2k-public-lb')||'[]')}catch(e){}if(!l.length)return'';return `<div class="panel"><h2>Local leaderboard</h2><p class="small muted">Saved only on this device.</p><table><thead><tr><th scope="col">Style</th><th scope="col">Result</th></tr></thead><tbody>${l.slice(0,5).map(x=>`<tr><td>${esc(x.style)}</td><td>${esc(x.grade)} · ${esc(x.avg)}</td></tr>`).join('')}</tbody></table></div>`}
+function saveScore(x){try{let l=JSON.parse(localStorage.getItem('sp2k-public-lb')||'[]');if(l.some(y=>y.code===x.code&&y.style===x.style))return;l.push(x);l.sort((a,b)=>b.avg-a.avg);localStorage.setItem('sp2k-public-lb',JSON.stringify(l.slice(0,5)))}catch(e){}}
+function start(){state.year=1;state.scores={...init};state.prev=null;state.alloc={};state.history=[];state.events=shuffle(SCENARIOS).slice(0,4);state.trust=50;state.result=null;state.view='alloc';render({top:true})}
+function confirmBudget(){const e=state.events[state.year-1],ok=(state.alloc[e.dept]||0)>=2;state.prev={...state.scores};
+  for(const dep of DEPTS){const p=state.alloc[dep.id]||0;for(const k in dep.imp)state.scores[k]=clamp(state.scores[k]+p*dep.imp[k]*.55)}
+  if(ok){if(e.bonus)for(const k in e.bonus)state.scores[k]=clamp(state.scores[k]+e.bonus[k]);if(e.damage)for(const k in e.damage)state.scores[k]=clamp(state.scores[k]+e.damage[k]*.25);state.trust=clamp(state.trust+7)}
+  else{if(e.damage)for(const k in e.damage)state.scores[k]=clamp(state.scores[k]+e.damage[k]);if(e.bonus)for(const k in e.bonus)state.scores[k]=clamp(state.scores[k]+e.bonus[k]*.25);state.trust=clamp(state.trust-8)}
+  state.current=e;state.result={ok};state.history.push({year:state.year,alloc:{...state.alloc},event:e.id,ok});state.view='event';tone(ok?880:220);render({top:true})}
+function toast(x){const t=$('#toast');t.textContent=x;t.classList.remove('hidden');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add('hidden'),1800)}
+function wire(){
+  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{tone();const a=b.dataset.act;
+    if(a==='setup'||a==='restart'){state.view='setup';render({top:true})}
+    if(a==='how'){state.view='how';render({top:true})}
+    if(a==='begin')start();
+    if(a==='confirm')confirmBudget();
+    if(a==='print')window.print();
+    if(a==='next'){if(state.year===4)state.view='over';else{state.year++;state.alloc={};state.result=null;state.view='alloc'}render({top:true})}});
+  document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{state.diff=b.dataset.diff;render();say(b.textContent+' selected')});
+  document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{if(spent()<budget()){const k=b.dataset.plus;state.alloc[k]=(state.alloc[k]||0)+1;tone(700);render();say(`${DEPTS.find(d=>d.id===k).name}: ${state.alloc[k]}. ${budget()-spent()} units left.`)}});
+  document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{const k=b.dataset.minus;if((state.alloc[k]||0)>0){state.alloc[k]--;tone(500);render();say(`${DEPTS.find(d=>d.id===k).name}: ${state.alloc[k]}. ${budget()-spent()} units left.`)}});
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const avg=Math.round(Object.values(state.scores).reduce((a,c)=>a+c)/4);const text=`I played SimPhilly 2000. Result: ${b.dataset.copy}, overall ${avg}/100. Can you build a more resilient Philadelphia? https://meyeringn.github.io/sim-philly-2000/`;(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast('Results copied'),()=>toast('Copy not available here'))});
+}
+$('#sound').onclick=()=>{state.muted=!state.muted;$('#sound').setAttribute('aria-pressed',String(!state.muted));toast(state.muted?'Sound off':'Sound on');tone()};
+$('#contrast').onclick=()=>{const on=document.documentElement.classList.toggle('hc');$('#contrast').setAttribute('aria-pressed',String(on));try{localStorage.setItem('sp2k-hc',on?'1':'')}catch(e){}};
+try{if(localStorage.getItem('sp2k-hc')){document.documentElement.classList.add('hc');$('#contrast').setAttribute('aria-pressed','true')}}catch(e){}
+render();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
