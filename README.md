@@ -1,69 +1,91 @@
 # SimPhilly 2000
 
-Come play a throwback city builder made for Philadelphia! You're the mayor: allocate budget, weather crises, and find out what kind of leader you are. Every department is powered by a real civic tech tool built for Philly.
+A retro city-sim about the least glamorous, most important job in City Hall: the budget.
 
-## Why This Exists
+You play Philadelphia's mayor and budget director for four fiscal years. Each year you spend a limited set of flexible units across six portfolios, send the budget to Council, and then a scenario hits: a heat emergency, a flood, a transit funding squeeze, a smoke day, a federal grant, a displacement fight. A pixel-art Philadelphia block at the top of the screen changes with what you fund. Trees appear when you invest in canopy, a bus runs when you fund transit, and an accessible cooling center opens when you fund emergency access.
 
-Philadelphia ranks last among the 50 largest U.S. metros for enabling low-income residents to achieve economic mobility. The city's tree canopy is smallest where heat hits hardest. Over 300,000 residents live in poverty. SEPTA faces recurring funding crises. More than 250,000 Philadelphians have a disability and are routinely left out of emergency planning.
+**Play it:** https://meyeringn.github.io/sim-philly-2000/
 
-These aren't just statistics — they're governance failures. SimPhilly 2000 turns the tradeoffs behind those failures into a game you can play in five minutes, grounded in real Philadelphia data and powered by real civic tech tools.
+![SimPhilly 2000 title screen](docs/screenshot-home.png)
 
-## How to Play
+## What it teaches
 
-1. **You're the Climate Equity Mayor.** You have 4 years (rounds) and 12 investment points per year.
-2. **Allocate your budget** across 6 departments: Parks & Canopy, Transit, Flood Resilience, Climate Refuge, Community Power, and Policy & Plain Language.
-3. **Face a crisis each year** — heat waves, flooding, SEPTA cuts, air quality emergencies, federal grants, and more. Your investments determine whether the city is protected or unprepared.
-4. **Get your Governance Report** — your letter grade, governance style, disability equity assessment, score evolution chart, and links to every real tool.
+- **Recurring vs. one-time money.** Every unit is a simplified $25M recurring commitment. Units you don't spend become a fiscal cushion.
+- **Who actually controls what.** Each portfolio says who holds the power. SEPTA is an independent authority, the Water Department and its state and federal partners share flood work, and Council controls its own votes.
+- **Preparedness.** Two or more units in the portfolio a scenario hits means you were ready for it.
+- **Accessibility as infrastructure.** The final report rates whether your four budgets treated physical access, communication, transportation and emergency power as core infrastructure.
 
-**Civic Trust Mechanic:** Invest 2+ points in Policy & Plain Language and all other departments get a 15% effectiveness boost. Transparent governance multiplies everything.
+## How to play
 
-**High Contrast Mode:** Toggle accessible high-contrast display from any screen.
+1. Choose a fiscal environment: Strong revenues (14 units a year), Baseline (12) or Fiscal squeeze (10).
+2. Each year, spend units across six portfolios:
+   - Parks, Streets & Canopy
+   - Transit & Mobility
+   - Water & Flood Resilience
+   - Public Health & Emergency Access
+   - Housing & Neighborhood Opportunity
+   - Administration & Civic Capacity
+3. Send the budget to Council and face that year's scenario.
+4. After Year 4, you get a grade, a governance style, an accessibility rating and a shareable comparison code.
 
-## The Real Tools
+A run takes about 5 to 8 minutes. Scenarios are fictional and labeled as such. The real-world facts beside them link to their sources.
 
-Every department in the game is powered by a real, open-source civic tech tool built for Philadelphia:
+## Accessibility
 
-| Department | Tool | What It Does |
-|---|---|---|
-| 🌳 Parks & Canopy | [CanopyWatch](https://meyeringn.github.io/canopy-watch/index) | Maps tree canopy gaps and heat equity by neighborhood |
-| 🚇 Transit | [Transit Carbon Calculator](https://meyeringn.github.io/transit-carbon-calculator) | Quantifies CO₂ savings from transit use across 11 PA agencies |
-| 🌊 Flood Resilience | [FloodRisk Philly](https://meyeringn.github.io/floodrisk-philly/) | FEMA flood risk lookup for Philadelphia renters |
-| 🏠 Climate Refuge | [ClimateRefuge Philly](https://meyeringn.github.io/climate-refuge-philly/) | Cooling center and climate shelter finder |
-| 👥 Community Power | [Frontline Philly](https://meyeringn.github.io/frontline-philly) | Climate burden explorer for frontline communities |
-| 📋 Policy & Plain Language | [PlainSpeak Policy Explainer](https://meyeringn.github.io/plainspeak-policy-explainer/) | Plain-language policy translator with readability scoring |
+- Every control is a real button that works by keyboard, and focus stays where you are when you add or remove a unit.
+- Unit changes are announced to screen readers.
+- The pixel city has a text description that updates as the city changes.
+- A High contrast toggle is available, and it is remembered on your device.
+- Motion stops when your system asks for reduced motion.
+- Sound is off until you turn it on.
+- Body text is set in Atkinson Hyperlegible, a typeface designed for low-vision readers. The pixel font is used only for large display text.
 
-## Data Sources
+## Sources
 
-Game events, community voices, and governance insights draw from:
+Linked in the game's final report:
 
-- Pew Charitable Trusts, *Philadelphia 2026: State of the City* (April 2026)
-- Brookings Institution, *Southeastern Pennsylvania Market Assessment for Growing Opportunity Industries and Economic Mobility* (July 2025)
-- Pew Charitable Trusts, *Gen Z Likes Philadelphia but Feels Frustrated by Low Pay, Limited Jobs* (August 2026)
-- Pew Charitable Trusts, *Philadelphia's Guiding Document at 75* (March 2026)
-- Opportunity Insights, economic mobility data (Harvard University)
+- City of Philadelphia, *FY2027 Budget in Brief* and *Capital Program*
+- City Controller, *Budget Primer*
+- Pew Charitable Trusts, *Philadelphia 2026: State of the City* and its fact sheet on Disabled Philadelphians
+- SEPTA, *Accelerate* (September 2026) and *Ridership: August 2026*
 
-Neighborhood income data (Hunting Park, Eastwick, Nicetown, North Philadelphia) comes from U.S. Census Bureau American Community Survey 2020–2024 estimates via Pew.
+## Related tools
 
-## Tech Stack
+The final report links to open-source Philadelphia tools by the same builder:
 
-- Vanilla HTML/CSS/JS — single `index.html`, no build step
-- React 18 + Babel (CDN) for component architecture
-- Hand-built SVG chart (no charting library dependency)
-- Hosted on GitHub Pages
+- [CanopyWatch](https://meyeringn.github.io/canopy-watch/index)
+- [Transit Carbon Calculator](https://meyeringn.github.io/transit-carbon-calculator)
+- [FloodRisk Philly](https://meyeringn.github.io/floodrisk-philly/)
+- [ClimateRefuge Philly](https://meyeringn.github.io/climate-refuge-philly/)
+- [PlainSpeak Policy Explainer](https://meyeringn.github.io/plainspeak-policy-explainer/)
+
+## Tech
+
+- One `index.html`, written in vanilla HTML, CSS and JavaScript, with no build step and no libraries.
+- The pixel city is drawn as SVG rectangles, so it stays sharp at any size.
+- Fonts come from Google Fonts (Silkscreen, VT323 and Atkinson Hyperlegible). If they don't load, system fonts take over.
+- Hosted on GitHub Pages from `main`.
+
+## Checking changes
+
+```bash
+pip install playwright && playwright install chromium
+python3 scripts/check.py index.html --steps scripts/steps.json --out shots
+```
+
+The script plays a full four-year game at desktop and mobile widths and saves screenshots to `shots/`. It fails on any console error or basic accessibility problem, such as a missing label, a skipped heading level or focus lost after a button press.
 
 ## Contributing
 
-Ideas, bug reports, and pull requests are welcome. If you're a Philadelphian with lived experience in any of the areas this game covers — heat, flooding, transit, disability access, housing — your perspective matters more than your code. Open an issue or reach out.
+Ideas, bug reports and pull requests are welcome. If you're a Philadelphian with lived experience of heat, flooding, transit, disability access or housing, your perspective matters more than your code. Open an issue.
 
 ## License
 
 MIT
 
-## Built By
+## Built by
 
 **Nico Meyering, MPA**
-Chairman, Philadelphia Mayor's Commission on People with Disabilities
-VP, Net Impact Philadelphia · Board, Disability Pride PA
-Steering Committee, Transit Forward Philadelphia
+Chairman, Philadelphia Mayor's Commission on People with Disabilities · VP, Net Impact Philadelphia · Board, Disability Pride PA · Steering Committee, Transit Forward Philadelphia
 
 Part of the [Vibe Coding for Climate Justice](https://github.com/meyeringn) portfolio.
