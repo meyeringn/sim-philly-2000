@@ -25,7 +25,7 @@ A Philadelphia municipal budget-literacy game. Players are students, civic group
 ```bash
 python3 scripts/check.py index.html --steps scripts/steps.json --out shots --offline
 ```
-The check must pass with 0 problems. Then open the screenshots in `shots/` and compare them with the intent of the change. If you add a control, add it to `scripts/steps.json`.
+The check must pass with 0 problems (GitHub Actions runs it on every push and pull request, `.github/workflows/check.yml`). Then open the screenshots in `shots/` and compare them with the intent of the change. If you add a control, add it to `scripts/steps.json`.
 
 ## Workflow
 - Work on a branch and open a PR. Don't push to `main` directly, because that publishes the live site.
