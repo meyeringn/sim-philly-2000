@@ -6,6 +6,7 @@ A Philadelphia municipal budget-literacy game. Players are students, civic group
 - Everything lives in one `index.html`: vanilla JS, no build step, no frameworks, no new CDN libraries. GitHub Pages serves it from `main`.
 - The game data lives in the `DEPTS`, `SCENARIOS`, `FACTS` and `SOURCES` arrays at the top of the script. Change content there, not in the render code.
 - Scenarios are fiction and must stay labeled "Fictional scenario". Every entry in `FACTS` or a scenario's `fact` must be checkable through a link in `SOURCES`. Never invent a statistic.
+- `index.html` has a Content-Security-Policy meta tag that allows only Google Fonts. Adding an outside host means updating it, or the browser silently blocks it.
 - SEPTA really uses `https://wwww.septa.org/...` (four w's) for its news pages. Do not "fix" it.
 - The visual identity is an original 1990s PC-sim look: bevels made of borders, pixel art made of SVG `<rect>`s, Silkscreen used only for display text, VT323 for numbers and Atkinson Hyperlegible for body text. Do not copy art, UI or logos from any commercial game.
 
