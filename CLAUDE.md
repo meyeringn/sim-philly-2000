@@ -23,6 +23,7 @@ A Philadelphia municipal budget-literacy game. Players are students, civic group
 - Respect `prefers-reduced-motion`. Sound stays off by default.
 
 ## Verify before you say "done"
+Run the data and budget-rule tests first (no installs): `node --test tests/*.test.js`.
 ```bash
 python3 scripts/check.py index.html --steps scripts/steps.json --out shots --offline
 ```
