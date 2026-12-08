@@ -4,6 +4,17 @@ permissions:
   contents: read
 
 jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Data and text tests (no dependencies)
+        run: node --test tests/*.test.js
+
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
