@@ -1,5 +1,7 @@
 # SimPhilly 2000
 
+[![Tests](https://github.com/meyeringn/sim-philly-2000/actions/workflows/check.yml/badge.svg)](https://github.com/meyeringn/sim-philly-2000/actions/workflows/check.yml) [![Accessibility check](https://github.com/meyeringn/sim-philly-2000/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/sim-philly-2000/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/sim-philly-2000/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/sim-philly-2000) [![License](https://img.shields.io/github/license/meyeringn/sim-philly-2000)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/sim-philly-2000?label=release)](https://github.com/meyeringn/sim-philly-2000/releases/latest)
+
 A retro city-sim about the least glamorous, most important job in City Hall: the budget.
 
 You play Philadelphia's mayor and budget director for four fiscal years. Each year you spend a limited set of flexible units across six portfolios, send the budget to Council, and then a scenario hits: a heat emergency, a flood, a transit funding squeeze, a smoke day, a federal grant, a displacement fight. A pixel-art Philadelphia block at the top of the screen changes with what you fund. Trees appear when you invest in canopy, a bus runs when you fund transit, and an accessible cooling center opens when you fund emergency access.
